@@ -5,7 +5,7 @@ resource "libvirt_volume" "master_volume" {
 
 resource "libvirt_domain" "master" {
   name = "master"
-  description = "Master node of the whole kubernetes cluster"
+  description = "Master node of the kubernetes cluster"
   vcpu = 2
   cpu {
     mode = "host-passthrough"
@@ -16,6 +16,6 @@ resource "libvirt_domain" "master" {
   network_interface {
     network_id = libvirt_network.internal_network.id
     addresses = [ "192.168.200.1" ]
-    wait_for_lease = true
+    mac = "aa:bb:cc:dd:ee:ff"
   }
 }

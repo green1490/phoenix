@@ -6,13 +6,19 @@ data "talos_machine_configuration" "control_plane" {
   config_patches = [
     yamlencode({
       machine = {
+        kubelet = {
+          nodeIP = {
+            validSubnets = ["192.168.0.0/16"]
+          }
+        }
         network = {
           interfaces = [
             {
               interface = "ens3"
               dhcp      = true
             }
-          ]
+          ] 
+          hostname = "master"
         }
       }
     })
