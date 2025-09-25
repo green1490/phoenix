@@ -17,6 +17,5 @@ resource "libvirt_domain" "database" {
   network_interface {
     network_id = libvirt_network.internal_network.id
     addresses = [ "192.168.150.1" ]
-    wait_for_lease = true
   }
 }

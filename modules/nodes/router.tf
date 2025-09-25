@@ -19,7 +19,6 @@ resource "libvirt_domain" "router" {
     hostname = "router"
     network_id = libvirt_network.external_network.id
     addresses = [ "10.0.0.50" ]
-    wait_for_lease = true
   }
 
   # NIC 2
@@ -28,6 +27,5 @@ resource "libvirt_domain" "router" {
     hostname = "router"
     network_id = libvirt_network.internal_network.id
     addresses      = ["192.168.50.1"]
-    wait_for_lease = true
   }
 }

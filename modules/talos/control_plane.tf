@@ -15,7 +15,7 @@ data "talos_machine_configuration" "control_plane" {
           interfaces = [
             {
               interface = "ens3"
-              dhcp      = true
+              dhcp      = false
             }
           ] 
           hostname = "master"

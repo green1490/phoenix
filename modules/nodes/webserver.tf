@@ -16,6 +16,5 @@ resource "libvirt_domain" "webserver" {
         network_id = libvirt_network.internal_network.id
         addresses = [ "192.168.100.1" ]
         hostname = "webserver"
-        wait_for_lease = true
     }
 }
